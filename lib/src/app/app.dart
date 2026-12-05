@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// 1. Импорт маршрутов
-import 'package:project/src/app/routes.dart'; // или просто 'routes.dart', если файл лежит в той же папке
+import 'package:project/src/app/routes.dart';
 
-// 2. Импорт BLoC и Cubit (нужны для MultiBlocProvider)
 import 'package:project/src/features/auth/application/auth_bloc.dart';
 import 'package:project/src/features/home/application/home_cubit.dart';
 
-// 3. Импорт всех экранов (presentation)
+import '../di/injection.dart';
+import '../features/events/application/event_cubit.dart';
 import 'package:project/src/features/loading/loading_page.dart';
 import 'package:project/src/features/auth/presentation/login_page.dart';
 import 'package:project/src/features/auth/presentation/register_page.dart';
@@ -27,6 +26,7 @@ class EventPlannerApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => AuthBloc()),
         BlocProvider(create: (_) => HomeCubit()),
+        BlocProvider(create: (_) => getIt<EventCubit>()..loadEvents()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
