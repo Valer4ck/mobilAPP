@@ -5,11 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../profile/presentation/profile_page.dart';
 import '../../home/application/home_cubit.dart';
-// Импортируем EventCubit и сущность Event из нашего нового слоя
+
 import '../../events/application/event_cubit.dart';
 import '../../events/domain/event.dart';
 import '../../../app/routes.dart';
-
+import '../../../core/theme/theme_toggle_action.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -25,8 +25,8 @@ class HomePage extends StatelessWidget {
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             centerTitle: true,
-            backgroundColor: Colors.lightGreen,
-            foregroundColor: Colors.black,
+            actions: const [
+              ThemeToggleAction() ],
           ),
           body: IndexedStack(
             index: selectedIndex,
@@ -36,8 +36,8 @@ class HomePage extends StatelessWidget {
             ],
           ),
           bottomNavigationBar: NavigationBar(
-            backgroundColor: Colors.lightGreen.shade50,
-            indicatorColor: Colors.lightGreen.shade200,
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            indicatorColor: Theme.of(context).colorScheme.secondaryContainer,
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             selectedIndex: selectedIndex,
             onDestinationSelected: (index) {
